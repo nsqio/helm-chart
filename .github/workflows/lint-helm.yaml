@@ -3,21 +3,17 @@ on:
   pull_request:
     branches:
       - master
-  pull_request_review:
-    types: [submitted, edited]
-  release:
-    types:
-    - published
-    - created
-    - edited
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   lint-helm:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - name: Setup Helm
-      uses: azure/setup-helm@v1
+      uses: azure/setup-helm@v5
       with:
-        version: "3.5.4"
+        version: "v3.22.2"
     - name: Lint nsq
       run: helm lint ./charts/nsq
